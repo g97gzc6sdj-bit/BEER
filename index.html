@@ -1,0 +1,1614 @@
+
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#f5efe4">
+<meta name="description" content="BEER — atlante culturale delle tradizioni birrarie nel mondo.">
+<title>BEER — Atlante culturale</title>
+
+<style>
+:root {
+  --bg: #f5efe4;
+  --paper: #fbf8f1;
+  --ink: #30251d;
+  --muted: #8b7b6b;
+  --line: rgba(88,65,43,.13);
+  --orange: #c77d43;
+  --gold: #e4b46e;
+  --green: #65745a;
+  --shadow: 0 18px 55px rgba(67,48,29,.09);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  background:
+    radial-gradient(ellipse at 12% 0%, rgba(228,180,110,.17), transparent 36%),
+    var(--bg);
+  color: var(--ink);
+  font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "Segoe UI", sans-serif;
+  min-height: 100vh;
+  padding-bottom: 110px;
+}
+
+button, input {
+  font: inherit;
+}
+
+button {
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+
+button:focus-visible,
+input:focus-visible {
+  outline: 3px solid rgba(199,125,67,.45);
+  outline-offset: 3px;
+}
+
+.page {
+  display: none;
+  max-width: 1120px;
+  margin: 0 auto;
+  padding: 28px 22px 40px;
+  animation: appear .35s ease;
+}
+
+.page.active {
+  display: block;
+}
+
+@keyframes appear {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.topbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 32px;
+}
+
+.brand {
+  font-size: 13px;
+  font-weight: 850;
+  letter-spacing: 5px;
+}
+
+.brand span {
+  color: var(--orange);
+}
+
+.eyebrow {
+  font-size: 10px;
+  letter-spacing: 2.5px;
+  font-weight: 750;
+  color: var(--orange);
+  text-transform: uppercase;
+}
+
+.icon-btn {
+  width: 42px;
+  height: 42px;
+  border: 1px solid var(--line);
+  border-radius: 50%;
+  background: rgba(255,255,255,.55);
+  backdrop-filter: blur(16px);
+  font-size: 17px;
+  color: var(--ink);
+}
+
+.hero {
+  position: relative;
+  overflow: hidden;
+  border-radius: 32px;
+  min-height: 390px;
+  padding: clamp(28px,6vw,62px);
+  display: flex;
+  align-items: flex-end;
+  background:
+    linear-gradient(105deg, rgba(39,29,21,.88), rgba(53,38,25,.35)),
+    url('https://images.unsplash.com/photo-1518099074172-2e47ee6cfdc5?auto=format&fit=crop&w=1600&q=85') center/cover;
+  color: #fff;
+  box-shadow: var(--shadow);
+}
+
+.hero:after {
+  content: "";
+  position: absolute;
+  width: 340px;
+  height: 340px;
+  border: 1px solid rgba(255,255,255,.18);
+  border-radius: 50%;
+  right: -95px;
+  top: -135px;
+  box-shadow:
+    0 0 0 35px rgba(255,255,255,.035),
+    0 0 0 75px rgba(255,255,255,.025);
+}
+
+.hero-content {
+  position: relative;
+  z-index: 1;
+  max-width: 560px;
+}
+
+.hero h1 {
+  font-size: clamp(43px,8vw,82px);
+  line-height: .96;
+  letter-spacing: -4px;
+  margin: 14px 0 18px;
+  font-weight: 760;
+}
+
+.hero p {
+  font-size: 14px;
+  line-height: 1.8;
+  color: rgba(255,255,255,.8);
+  max-width: 430px;
+  margin: 0 0 24px;
+}
+
+.button {
+  border: 0;
+  border-radius: 24px;
+  padding: 13px 19px;
+  font-size: 12px;
+  font-weight: 750;
+  background: linear-gradient(135deg,#d99a52,#bd713b);
+  color: white;
+  box-shadow: 0 8px 20px rgba(159,93,42,.2);
+}
+
+.button-light {
+  background: rgba(255,255,255,.92);
+  color: #4a3424;
+  box-shadow: none;
+}
+
+.section-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: end;
+  gap: 15px;
+  margin: 38px 0 18px;
+}
+
+.section-head h2 {
+  font-size: 25px;
+  letter-spacing: -.8px;
+  margin: 7px 0 0;
+}
+
+.text-link {
+  border: 0;
+  background: none;
+  color: var(--orange);
+  font-size: 12px;
+  font-weight: 750;
+  padding: 8px 0;
+}
+
+.category-row {
+  display: grid;
+  grid-template-columns: repeat(4,1fr);
+  gap: 12px;
+}
+
+.category {
+  min-height: 105px;
+  text-align: left;
+  border: 1px solid var(--line);
+  border-radius: 22px;
+  padding: 17px;
+  background: rgba(255,255,255,.45);
+  backdrop-filter: blur(16px);
+  color: var(--ink);
+  transition: .2s;
+}
+
+.category:hover {
+  transform: translateY(-3px);
+  background: rgba(255,255,255,.75);
+}
+
+.category b {
+  display: block;
+  font-size: 14px;
+  margin-bottom: 7px;
+}
+
+.category small {
+  font-size: 10px;
+  color: var(--muted);
+}
+
+.catalog-grid {
+  display: grid;
+  grid-template-columns: repeat(3,minmax(0,1fr));
+  gap: 16px;
+}
+
+.item-card {
+  overflow: hidden;
+  border: 1px solid rgba(255,255,255,.75);
+  border-radius: 24px;
+  background: rgba(255,255,255,.53);
+  box-shadow: 0 8px 30px rgba(67,48,29,.045);
+  backdrop-filter: blur(18px);
+}
+
+.item-photo {
+  height: 170px;
+  background-size: cover;
+  background-position: center;
+  position: relative;
+}
+
+.photo-tag {
+  position: absolute;
+  left: 13px;
+  top: 13px;
+  padding: 7px 10px;
+  border-radius: 20px;
+  background: rgba(248,243,233,.88);
+  font-size: 9px;
+  font-weight: 800;
+  letter-spacing: 1px;
+}
+
+.item-info {
+  padding: 17px;
+}
+
+.item-info h3 {
+  margin: 0 0 8px;
+  font-size: 18px;
+}
+
+.item-info p {
+  margin: 0;
+  color: var(--muted);
+  font-size: 11px;
+  line-height: 1.7;
+  min-height: 56px;
+}
+
+.card-bottom {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-top: 15px;
+}
+
+.origin {
+  font-size: 10px;
+  color: var(--orange);
+  font-weight: 700;
+}
+
+.save-btn,
+.remove-btn {
+  border: 1px solid var(--line);
+  background: rgba(255,255,255,.55);
+  border-radius: 20px;
+  padding: 8px 12px;
+  font-size: 10px;
+  font-weight: 700;
+  color: var(--ink);
+}
+
+.search-wrap {
+  margin: 20px 0 16px;
+}
+
+.search-input {
+  width: 100%;
+  border: 1px solid var(--line);
+  border-radius: 18px;
+  padding: 14px 17px;
+  background: rgba(255,255,255,.55);
+  color: var(--ink);
+  font-size: 13px;
+}
+
+.map-intro {
+  margin: 10px 0 22px;
+}
+
+.map-intro h1,
+.profile-head h1 {
+  font-size: clamp(34px,6vw,54px);
+  letter-spacing: -2px;
+  margin: 8px 0;
+}
+
+.map-intro p,
+.profile-head p {
+  font-size: 13px;
+  color: var(--muted);
+  line-height: 1.7;
+  max-width: 570px;
+}
+
+.map-layout {
+  display: grid;
+  grid-template-columns: minmax(0,1.5fr) minmax(240px,.8fr);
+  gap: 18px;
+}
+
+.map-card,
+.side-card,
+.stat-card {
+  border: 1px solid rgba(255,255,255,.8);
+  border-radius: 26px;
+  background: rgba(255,255,255,.48);
+  backdrop-filter: blur(18px);
+  box-shadow: var(--shadow);
+}
+
+.map-card {
+  padding: 14px;
+  min-height: 330px;
+  display: flex;
+  align-items: center;
+}
+
+.world-map {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+
+.land {
+  fill: #dfd3bf;
+  stroke: #c9b99f;
+  stroke-width: 1.5;
+}
+
+.map-point {
+  cursor: pointer;
+  outline: none;
+}
+
+.map-point circle {
+  fill: #c77d43;
+  stroke: #fff8ee;
+  stroke-width: 3;
+  transition: .2s;
+}
+
+.map-point text {
+  font-size: 10px;
+  fill: #fff;
+  font-weight: 800;
+  text-anchor: middle;
+  dominant-baseline: central;
+  pointer-events: none;
+}
+
+.map-point:hover circle,
+.map-point:focus circle,
+.map-point.selected circle {
+  r: 14;
+  fill: #65745a;
+}
+
+.side-card {
+  padding: 21px;
+}
+
+.side-card h3 {
+  margin: 0 0 6px;
+  font-size: 17px;
+}
+
+.side-card p {
+  font-size: 11px;
+  line-height: 1.7;
+  color: var(--muted);
+  margin: 0 0 14px;
+}
+
+.place-list {
+  display: grid;
+  gap: 8px;
+}
+
+.place-button {
+  width: 100%;
+  text-align: left;
+  border: 1px solid var(--line);
+  border-radius: 15px;
+  padding: 11px 12px;
+  background: rgba(255,255,255,.42);
+  color: var(--ink);
+  font-size: 12px;
+  font-weight: 750;
+}
+
+.place-button span {
+  display: block;
+  color: var(--muted);
+  font-size: 10px;
+  font-weight: 450;
+  margin-top: 4px;
+}
+
+.place-button.active {
+  border-color: rgba(199,125,67,.6);
+  background: rgba(228,180,110,.2);
+}
+
+.saved-places {
+  margin-top: 22px;
+  padding-top: 18px;
+  border-top: 1px solid var(--line);
+}
+
+.archive-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 12px 0;
+  border-bottom: 1px solid var(--line);
+  font-size: 12px;
+}
+
+.archive-item small {
+  display: block;
+  color: var(--muted);
+  margin-top: 4px;
+  font-size: 10px;
+}
+
+.empty {
+  color: var(--muted);
+  font-size: 12px;
+  line-height: 1.7;
+  padding: 8px 0;
+}
+
+.profile-head {
+  margin: 12px 0 25px;
+}
+
+.stats {
+  display: grid;
+  grid-template-columns: repeat(2,1fr);
+  gap: 13px;
+  margin-bottom: 25px;
+}
+
+.stat-card {
+  padding: 22px;
+}
+
+.stat-card strong {
+  display: block;
+  font-size: 34px;
+  letter-spacing: -1px;
+}
+
+.stat-card span {
+  font-size: 10px;
+  color: var(--muted);
+  letter-spacing: 1px;
+  text-transform: uppercase;
+}
+
+.profile-columns {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+}
+
+.profile-box {
+  padding: 22px;
+  border-radius: 24px;
+  border: 1px solid rgba(255,255,255,.8);
+  background: rgba(255,255,255,.48);
+  backdrop-filter: blur(18px);
+}
+
+.profile-box h3 {
+  font-size: 16px;
+  margin: 0 0 10px;
+}
+
+.bottom-nav {
+  position: fixed;
+  z-index: 30;
+  bottom: max(15px,env(safe-area-inset-bottom));
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  gap: 5px;
+  padding: 8px;
+  border-radius: 30px;
+  background: rgba(248,243,233,.82);
+  border: 1px solid rgba(255,255,255,.9);
+  backdrop-filter: blur(28px) saturate(160%);
+  -webkit-backdrop-filter: blur(28px) saturate(160%);
+  box-shadow: 0 10px 40px rgba(63,43,26,.17);
+}
+
+.nav-btn {
+  border: 0;
+  background: transparent;
+  border-radius: 24px;
+  padding: 12px 22px;
+  color: var(--muted);
+  font-size: 11px;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.nav-btn.active {
+  background: linear-gradient(135deg,#d99a52,#c4773e);
+  color: white;
+  box-shadow: 0 4px 12px rgba(173,104,49,.22);
+}
+
+.detail-panel {
+  position: fixed;
+  inset: 0;
+  z-index: 60;
+  background: rgba(35,26,19,.4);
+  backdrop-filter: blur(9px);
+  display: none;
+  align-items: flex-end;
+  justify-content: center;
+  padding: 15px;
+}
+
+.detail-panel.open {
+  display: flex;
+}
+
+.detail-card {
+  width: min(570px,100%);
+  max-height: 88vh;
+  overflow: auto;
+  border-radius: 28px;
+  background: #f8f3e9;
+  box-shadow: 0 20px 70px rgba(0,0,0,.2);
+}
+
+.detail-image {
+  height: 230px;
+  background-size: cover;
+  background-position: center;
+}
+
+.detail-content {
+  padding: 24px;
+}
+
+.detail-content h2 {
+  font-size: 28px;
+  margin: 8px 0;
+}
+
+.detail-content p {
+  font-size: 13px;
+  line-height: 1.8;
+  color: var(--muted);
+}
+
+.close-row {
+  display: flex;
+  justify-content: flex-end;
+  padding: 10px 14px 0;
+}
+
+.close-btn {
+  border: 0;
+  background: rgba(255,255,255,.7);
+  border-radius: 50%;
+  width: 34px;
+  height: 34px;
+  font-size: 20px;
+  color: var(--ink);
+}
+
+footer {
+  text-align: center;
+  color: var(--muted);
+  font-size: 9px;
+  letter-spacing: 2px;
+  margin: 45px 0 15px;
+}
+
+@media(max-width:760px) {
+  .page {
+    padding: 20px 15px 35px;
+  }
+
+  .hero {
+    min-height: 370px;
+    border-radius: 25px;
+  }
+
+  .category-row {
+    grid-template-columns: repeat(2,1fr);
+  }
+
+  .catalog-grid {
+    grid-template-columns: repeat(2,minmax(0,1fr));
+    gap: 11px;
+  }
+
+  .item-photo {
+    height: 135px;
+  }
+
+  .item-info {
+    padding: 13px;
+  }
+
+  .item-info h3 {
+    font-size: 16px;
+  }
+
+  .item-info p {
+    font-size: 10px;
+    min-height: 68px;
+  }
+
+  .map-layout {
+    grid-template-columns: 1fr;
+  }
+
+  .map-card {
+    min-height: 230px;
+  }
+
+  .profile-columns {
+    grid-template-columns: 1fr;
+  }
+
+  .nav-btn {
+    padding: 11px 17px;
+  }
+}
+
+@media(max-width:390px) {
+  .catalog-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .item-photo {
+    height: 190px;
+  }
+
+  .hero h1 {
+    letter-spacing: -2px;
+  }
+
+  .nav-btn {
+    padding: 10px 13px;
+    font-size: 10px;
+  }
+}
+
+@media(prefers-reduced-motion:reduce) {
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+    animation-duration: .01ms !important;
+    transition-duration: .01ms !important;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<main>
+
+<!-- HOME -->
+<section class="page active" id="home" aria-label="Home">
+
+  <header class="topbar">
+    <div class="brand">B<span>E</span>ER</div>
+    <button class="icon-btn" type="button" data-page="profile" aria-label="Apri profilo">◉</button>
+  </header>
+
+  <section class="hero">
+    <div class="hero-content">
+      <div class="eyebrow" style="color:#f0c58f">ATLANTE CULTURALE</div>
+      <h1>La birra<br>è cultura</h1>
+      <p>Un viaggio tra territori, tradizioni e storie che hanno attraversato i secoli. Scopri il patrimonio birrario del mondo.</p>
+      <button class="button button-light" type="button" data-page="map">Esplora la mappa →</button>
+    </div>
+  </section>
+
+  <div class="section-head">
+    <div>
+      <div class="eyebrow">ESPLORA</div>
+      <h2>Un mondo di tradizioni</h2>
+    </div>
+    <button class="text-link" type="button" data-action="show-all">Vedi tutto →</button>
+  </div>
+
+  <div class="category-row">
+    <button class="category" type="button" data-filter="storia">
+      <b>Stili storici</b>
+      <small>Le origini e l'evoluzione</small>
+    </button>
+
+    <button class="category" type="button" data-filter="lager">
+      <b>Lager</b>
+      <small>Tradizioni a bassa fermentazione</small>
+    </button>
+
+    <button class="category" type="button" data-filter="ale">
+      <b>Ale</b>
+      <small>Le grandi famiglie britanniche</small>
+    </button>
+
+    <button class="category" type="button" data-page="map">
+      <b>Territori</b>
+      <small>Le culture e i luoghi</small>
+    </button>
+  </div>
+
+  <div class="section-head">
+    <div>
+      <div class="eyebrow">SELEZIONE</div>
+      <h2>Storie da scoprire</h2>
+    </div>
+  </div>
+
+  <div class="search-wrap">
+    <input
+      class="search-input"
+      id="searchInput"
+      type="search"
+      placeholder="Cerca stili, luoghi e tradizioni..."
+      autocomplete="off"
+    >
+  </div>
+
+  <div class="catalog-grid" id="catalog"></div>
+
+  <footer>BEER · CULTURE · HISTORY</footer>
+</section>
+
+
+<!-- MAPPA -->
+<section class="page" id="map" aria-label="Mappa">
+
+  <header class="topbar">
+    <div class="brand">B<span>E</span>ER</div>
+    <button class="icon-btn" type="button" data-page="profile" aria-label="Apri profilo">◉</button>
+  </header>
+
+  <div class="map-intro">
+    <div class="eyebrow">ATLANTE DEI TERRITORI</div>
+    <h1>La mappa delle tradizioni</h1>
+    <p>Ogni territorio custodisce una storia diversa. Seleziona un punto sulla mappa o un paese nell'elenco per esplorarne il patrimonio culturale.</p>
+  </div>
+
+  <div class="map-layout">
+
+    <div class="map-card">
+
+      <svg class="world-map" viewBox="0 0 700 360" role="img" aria-label="Mappa schematica con territori europei selezionabili">
+
+        <path class="land" d="M75 95 L115 63 170 70 194 98 180 130 150 139 133 171 99 160 84 130Z"/>
+
+        <path class="land" d="M210 78 L255 54 310 62 335 85 375 78 418 102 455 93 493 121 478 150 445 158 430 185 398 190 380 225 345 218 326 185 294 178 270 148 232 145 210 116Z"/>
+
+        <path class="land" d="M365 220 L405 211 437 231 448 270 423 309 393 296 378 260Z"/>
+
+        <path class="land" d="M480 204 L532 194 573 220 562 253 525 260 492 239Z"/>
+
+        <path class="land" d="M545 91 L590 77 635 102 626 137 588 145 558 126Z"/>
+
+        <path class="land" d="M238 170 L255 164 268 179 260 197 246 192Z"/>
+
+        <path class="land" d="M299 102 L321 91 339 104 330 124 311 127Z"/>
+
+        <g class="map-point" data-place="ireland" tabindex="0" role="button" aria-label="Irlanda">
+          <circle cx="221" cy="117" r="10"/>
+          <text x="221" y="117">1</text>
+        </g>
+
+        <g class="map-point" data-place="uk" tabindex="0" role="button" aria-label="Regno Unito">
+          <circle cx="246" cy="119" r="10"/>
+          <text x="246" y="119">2</text>
+        </g>
+
+        <g class="map-point" data-place="belgium" tabindex="0" role="button" aria-label="Belgio">
+          <circle cx="290" cy="143" r="10"/>
+          <text x="290" y="143">3</text>
+        </g>
+
+        <g class="map-point" data-place="germany" tabindex="0" role="button" aria-label="Germania">
+          <circle cx="321" cy="137" r="10"/>
+          <text x="321" y="137">4</text>
+        </g>
+
+        <g class="map-point" data-place="czech" tabindex="0" role="button" aria-label="Repubblica Ceca">
+          <circle cx="348" cy="151" r="10"/>
+          <text x="348" y="151">5</text>
+        </g>
+
+        <g class="map-point" data-place="italy" tabindex="0" role="button" aria-label="Italia">
+          <circle cx="333" cy="194" r="10"/>
+          <text x="333" y="194">6</text>
+        </g>
+
+      </svg>
+    </div>
+
+    <aside class="side-card">
+
+      <h3 id="placeTitle">Esplora un territorio</h3>
+
+      <p id="placeDescription">
+        Seleziona un punto sulla mappa per leggere una breve introduzione alla tradizione locale.
+      </p>
+
+      <div class="place-list" id="placeList"></div>
+
+      <div class="saved-places">
+        <div class="eyebrow">LUOGHI SALVATI</div>
+        <div id="mapSaved"></div>
+      </div>
+
+    </aside>
+  </div>
+
+  <footer>BEER · CULTURE · HISTORY</footer>
+</section>
+
+
+<!-- PROFILO -->
+<section class="page" id="profile" aria-label="Profilo">
+
+  <header class="topbar">
+    <div class="brand">B<span>E</span>ER</div>
+    <button class="icon-btn" type="button" data-page="home" aria-label="Torna alla home">⌂</button>
+  </header>
+
+  <div class="profile-head">
+    <div class="eyebrow">IL TUO SPAZIO</div>
+    <h1>Il tuo archivio</h1>
+    <p>Ritrova gli approfondimenti e i territori che hai deciso di conservare.</p>
+  </div>
+
+  <div class="stats">
+    <div class="stat-card">
+      <strong id="savedCount">0</strong>
+      <span>Stili salvati</span>
+    </div>
+
+    <div class="stat-card">
+      <strong id="placeCount">0</strong>
+      <span>Territori salvati</span>
+    </div>
+  </div>
+
+  <div class="profile-columns">
+
+    <section class="profile-box">
+      <h3>Approfondimenti</h3>
+      <div id="archiveList"></div>
+    </section>
+
+    <section class="profile-box">
+      <h3>Territori</h3>
+      <div id="profilePlaces"></div>
+    </section>
+
+  </div>
+
+  <footer>BEER · CULTURE · HISTORY</footer>
+</section>
+
+</main>
+
+
+<!-- NAVIGAZIONE -->
+<nav class="bottom-nav" aria-label="Navigazione principale">
+
+  <button class="nav-btn active" type="button" data-page="home">
+    ⌂ Home
+  </button>
+
+  <button class="nav-btn" type="button" data-page="map">
+    ◎ Mappa
+  </button>
+
+  <button class="nav-btn" type="button" data-page="profile">
+    ◉ Profilo
+  </button>
+
+</nav>
+
+
+<!-- FINESTRA DETTAGLIO -->
+<div class="detail-panel" id="detailPanel" role="dialog" aria-modal="true" aria-labelledby="detailTitle">
+
+  <div class="detail-card">
+
+    <div class="detail-image" id="detailImage"></div>
+
+    <div class="close-row">
+      <button class="close-btn" type="button" data-action="close-detail" aria-label="Chiudi">×</button>
+    </div>
+
+    <div class="detail-content">
+      <div class="eyebrow" id="detailCategory"></div>
+      <h2 id="detailTitle"></h2>
+      <p id="detailDescription"></p>
+      <button class="button" type="button" id="detailSave">Salva nell'archivio</button>
+    </div>
+
+  </div>
+</div>
+
+
+<script>
+'use strict';
+
+(function() {
+
+/* =========================
+   DATI DEL CATALOGO
+========================= */
+
+const items = [
+
+  {
+    id: 'pilsner',
+    name: 'Pilsner',
+    type: 'lager',
+    category: 'STILE STORICO',
+    origin: 'Plzeň · Repubblica Ceca',
+    description: 'Nata nella città di Plzeň nel 1842, la Pilsner ha avuto un ruolo fondamentale nella diffusione delle lager chiare. La sua storia è legata allo sviluppo della produzione birraria moderna.',
+    image: 'https://images.unsplash.com/photo-1535958636474-b021ee887b13?auto=format&fit=crop&w=900&q=85'
+  },
+
+  {
+    id: 'stout',
+    name: 'Stout',
+    type: 'ale',
+    category: 'TRADIZIONE',
+    origin: 'Irlanda e Regno Unito',
+    description: 'La storia delle stout si sviluppa nella tradizione britannica e irlandese. La loro identità è legata all’evoluzione delle porter e alla cultura urbana del XVIII e XIX secolo.',
+    image: 'https://images.unsplash.com/photo-1513558161293-cdaf765edfd4?auto=format&fit=crop&w=900&q=85'
+  },
+
+  {
+    id: 'lambic',
+    name: 'Lambic',
+    type: 'special',
+    category: 'PATRIMONIO',
+    origin: 'Valle della Senne · Belgio',
+    description: 'Una delle tradizioni più caratteristiche del Belgio. La produzione del Lambic è legata a un preciso territorio e a una lunga storia di fermentazione spontanea.',
+    image: 'https://images.unsplash.com/photo-1513189737559-09e2c7a6e5e5?auto=format&fit=crop&w=900&q=85'
+  },
+
+  {
+    id: 'weissbier',
+    name: 'Weissbier',
+    type: 'special',
+    category: 'TRADIZIONE',
+    origin: 'Baviera · Germania',
+    description: 'La tradizione delle birre di frumento è profondamente radicata nella cultura bavarese e nella storia delle birrerie della Germania meridionale.',
+    image: 'https://images.unsplash.com/photo-1518099074172-2e47ee6cfdc5?auto=format&fit=crop&w=900&q=85'
+  },
+
+  {
+    id: 'paleale',
+    name: 'Pale Ale',
+    type: 'ale',
+    category: 'STILE STORICO',
+    origin: 'Inghilterra',
+    description: 'La Pale Ale è una famiglia storica della tradizione inglese, sviluppatasi con l’evoluzione delle tecniche di maltazione e produzione.',
+    image: 'https://images.unsplash.com/photo-1514933651103-005eec06c04b?auto=format&fit=crop&w=900&q=85'
+  },
+
+  {
+    id: 'bock',
+    name: 'Bock',
+    type: 'lager',
+    category: 'STILE STORICO',
+    origin: 'Germania',
+    description: 'La famiglia Bock è associata alla tradizione tedesca e alla città di Einbeck, da cui deriva il nome dello stile.',
+    image: 'https://images.unsplash.com/photo-1532634896-26909d0d4b8d?auto=format&fit=crop&w=900&q=85'
+  }
+
+];
+
+
+/* =========================
+   DATI DEI TERRITORI
+========================= */
+
+const places = {
+
+  belgium: {
+    name: 'Belgio',
+    flag: '🇧🇪',
+    region: 'Europa occidentale',
+    description: 'Il Belgio possiede una delle tradizioni birrarie più articolate d’Europa. Abbazie, produzioni locali e fermentazioni spontanee costituiscono un patrimonio culturale riconoscibile.'
+  },
+
+  germany: {
+    name: 'Germania',
+    flag: '🇩🇪',
+    region: 'Europa centrale',
+    description: 'La cultura birraria tedesca è caratterizzata da forti identità regionali. Baviera e Franconia conservano tradizioni storiche e un patrimonio di birrerie e feste popolari.'
+  },
+
+  czech: {
+    name: 'Repubblica Ceca',
+    flag: '🇨🇿',
+    region: 'Europa centrale',
+    description: 'Plzeň è il luogo d’origine della Pilsner, nata nel 1842. La storia della città è strettamente legata allo sviluppo di uno degli stili più influenti della storia moderna.'
+  },
+
+  ireland: {
+    name: 'Irlanda',
+    flag: '🇮🇪',
+    region: 'Europa settentrionale',
+    description: 'Dublino è uno dei centri simbolici della cultura birraria irlandese. I pub tradizionali hanno avuto un ruolo importante nella vita sociale e culturale del paese.'
+  },
+
+  uk: {
+    name: 'Regno Unito',
+    flag: '🇬🇧',
+    region: 'Europa settentrionale',
+    description: 'Inghilterra, Scozia e Galles presentano tradizioni differenti. Porter, stout e pale ale hanno contribuito a influenzare la cultura birraria internazionale.'
+  },
+
+  italy: {
+    name: 'Italia',
+    flag: '🇮🇹',
+    region: 'Europa meridionale',
+    description: 'L’Italia ha sviluppato una scena contemporanea che unisce ingredienti locali, ricerca e identità territoriali, affiancandosi a una lunga tradizione agricola e gastronomica.'
+  }
+
+};
+
+
+/* =========================
+   MEMORIA E STATO
+========================= */
+
+const $ = id => document.getElementById(id);
+
+function readStore(key) {
+  try {
+    const raw = window.localStorage.getItem(key);
+    const value = raw ? JSON.parse(raw) : [];
+
+    return Array.isArray(value) ? value : [];
+
+  } catch(error) {
+    return [];
+  }
+}
+
+function writeStore(key, value) {
+  try {
+    window.localStorage.setItem(key, JSON.stringify(value));
+    return true;
+
+  } catch(error) {
+    return false;
+  }
+}
+
+let saved = readStore('beerArchive')
+  .filter(id => items.some(item => item.id === id));
+
+let savedPlaces = readStore('beerPlaces')
+  .filter(id => Object.prototype.hasOwnProperty.call(places,id));
+
+let currentItem = null;
+let activeFilter = 'all';
+
+
+/* =========================
+   NAVIGAZIONE
+========================= */
+
+function showPage(id) {
+
+  if (!$ (id)) return;
+
+  document.querySelectorAll('.page').forEach(page => {
+    page.classList.toggle('active', page.id === id);
+  });
+
+  document.querySelectorAll('.nav-btn').forEach(button => {
+    button.classList.toggle('active', button.dataset.page === id);
+  });
+
+  if (id === 'profile') renderProfile();
+  if (id === 'map') renderMapSaved();
+
+  window.scrollTo({
+    top: 0,
+    behavior: 'smooth'
+  });
+}
+
+
+/* =========================
+   CATALOGO
+========================= */
+
+function renderCatalog() {
+
+  const input = $('searchInput');
+
+  const query = input
+    ? input.value.trim().toLocaleLowerCase('it')
+    : '';
+
+  const filtered = items.filter(item => {
+
+    const matchesFilter =
+      activeFilter === 'all' ||
+      item.type === activeFilter ||
+      (
+        activeFilter === 'storia' &&
+        item.category.toLocaleLowerCase('it').includes('storico')
+      );
+
+    const haystack = (
+      item.name + ' ' +
+      item.origin + ' ' +
+      item.description + ' ' +
+      item.category
+    ).toLocaleLowerCase('it');
+
+    return matchesFilter && haystack.includes(query);
+
+  });
+
+  $('catalog').innerHTML = filtered.length
+
+    ? filtered.map(item => `
+      <article class="item-card">
+
+        <div class="item-photo"
+          style="background-image:url('${item.image}')">
+
+          <span class="photo-tag">${item.category}</span>
+
+        </div>
+
+        <div class="item-info">
+
+          <h3>${item.name}</h3>
+
+          <p>${item.description.slice(0,112)}…</p>
+
+          <div class="card-bottom">
+
+            <span class="origin">${item.origin}</span>
+
+            <button
+              class="save-btn"
+              type="button"
+              data-open="${item.id}">
+              Apri ↗
+            </button>
+
+          </div>
+
+        </div>
+
+      </article>
+    `).join('')
+
+    : '<p class="empty">Nessun risultato trovato.</p>';
+
+}
+
+
+function setFilter(filter) {
+
+  activeFilter = filter;
+
+  if ($('searchInput')) {
+    $('searchInput').value = '';
+  }
+
+  renderCatalog();
+
+  const heading = document.querySelector('#home .section-head');
+
+  if (heading) {
+    heading.scrollIntoView({
+      behavior: 'smooth',
+      block: 'start'
+    });
+  }
+
+}
+
+
+/* =========================
+   DETTAGLIO
+========================= */
+
+function openDetail(id) {
+
+  const item = items.find(entry => entry.id === id);
+
+  if (!item) return;
+
+  currentItem = item;
+
+  $('detailImage').style.backgroundImage =
+    `url("${item.image}")`;
+
+  $('detailCategory').textContent = item.category;
+  $('detailTitle').textContent = item.name;
+  $('detailDescription').textContent = item.description;
+
+  $('detailSave').textContent =
+    saved.includes(id)
+      ? 'Salvato ✓'
+      : 'Salva nell’archivio';
+
+  $('detailPanel').classList.add('open');
+
+}
+
+
+function closeDetail() {
+  $('detailPanel').classList.remove('open');
+}
+
+
+function toggleSave(id) {
+
+  if (!items.some(item => item.id === id)) return;
+
+  if (saved.includes(id)) {
+    saved = saved.filter(value => value !== id);
+  } else {
+    saved = saved.concat(id);
+  }
+
+  writeStore('beerArchive', saved);
+
+  if (currentItem && currentItem.id === id) {
+    $('detailSave').textContent =
+      saved.includes(id)
+        ? 'Salvato ✓'
+        : 'Salva nell’archivio';
+  }
+
+  renderProfile();
+
+}
+
+
+/* =========================
+   MAPPA E TERRITORI
+========================= */
+
+function renderPlaceList() {
+
+  $('placeList').innerHTML = Object.keys(places).map(id => `
+
+    <button
+      class="place-button"
+      type="button"
+      data-place="${id}">
+
+      ${places[id].flag} ${places[id].name}
+
+      <span>${places[id].region}</span>
+
+    </button>
+
+  `).join('');
+
+}
+
+
+function selectPlace(id) {
+
+  const place = places[id];
+
+  if (!place) return;
+
+  $('placeTitle').textContent =
+    place.flag + ' ' + place.name;
+
+  $('placeDescription').textContent =
+    place.description;
+
+  if (!savedPlaces.includes(id)) {
+
+    savedPlaces = savedPlaces.concat(id);
+
+    writeStore('beerPlaces', savedPlaces);
+
+  }
+
+  document.querySelectorAll('.place-button').forEach(button => {
+
+    button.classList.toggle(
+      'active',
+      button.dataset.place === id
+    );
+
+  });
+
+  document.querySelectorAll('.map-point').forEach(point => {
+
+    point.classList.toggle(
+      'selected',
+      point.dataset.place === id
+    );
+
+  });
+
+  renderMapSaved();
+
+}
+
+
+function renderMapSaved() {
+
+  $('mapSaved').innerHTML = savedPlaces.length
+
+    ? savedPlaces.map(id => `
+
+      <div class="archive-item">
+
+        <span>
+          ${places[id].flag} ${places[id].name}
+          <small>${places[id].region}</small>
+        </span>
+
+        <button
+          class="remove-btn"
+          type="button"
+          data-remove-place="${id}">
+          Rimuovi
+        </button>
+
+      </div>
+
+    `).join('')
+
+    : '<p class="empty">Non hai ancora salvato luoghi. Seleziona un territorio sulla mappa.</p>';
+
+}
+
+
+function removePlace(id) {
+
+  savedPlaces = savedPlaces.filter(value => value !== id);
+
+  writeStore('beerPlaces', savedPlaces);
+
+  renderMapSaved();
+  renderProfile();
+
+}
+
+
+/* =========================
+   PROFILO
+========================= */
+
+function renderProfile() {
+
+  $('savedCount').textContent = String(saved.length);
+  $('placeCount').textContent = String(savedPlaces.length);
+
+  $('archiveList').innerHTML = saved.length
+
+    ? saved.map(id => {
+
+      const item = items.find(entry => entry.id === id);
+
+      return item ? `
+
+        <div class="archive-item">
+
+          <span>
+            ${item.name}
+            <small>${item.origin}</small>
+          </span>
+
+          <button
+            class="remove-btn"
+            type="button"
+            data-remove-item="${id}">
+            Rimuovi
+          </button>
+
+        </div>
+
+      ` : '';
+
+    }).join('')
+
+    : '<p class="empty">Il tuo archivio è ancora vuoto. Salva gli approfondimenti che vuoi ritrovare.</p>';
+
+
+  $('profilePlaces').innerHTML = savedPlaces.length
+
+    ? savedPlaces.map(id => `
+
+      <div class="archive-item">
+
+        <span>
+          ${places[id].flag} ${places[id].name}
+          <small>${places[id].region}</small>
+        </span>
+
+        <button
+          class="remove-btn"
+          type="button"
+          data-remove-place="${id}">
+          Rimuovi
+        </button>
+
+      </div>
+
+    `).join('')
+
+    : '<p class="empty">I luoghi che salverai dalla mappa compariranno qui.</p>';
+
+}
+
+
+/* =========================
+   EVENTI E PULSANTI
+========================= */
+
+document.addEventListener('click', event => {
+
+  const pageButton = event.target.closest('[data-page]');
+
+  if (pageButton) {
+    showPage(pageButton.dataset.page);
+    return;
+  }
+
+
+  const filterButton = event.target.closest('[data-filter]');
+
+  if (filterButton) {
+    setFilter(filterButton.dataset.filter);
+    return;
+  }
+
+
+  const openButton = event.target.closest('[data-open]');
+
+  if (openButton) {
+    openDetail(openButton.dataset.open);
+    return;
+  }
+
+
+  const placeButton = event.target.closest('[data-place]');
+
+  if (placeButton) {
+    selectPlace(placeButton.dataset.place);
+    return;
+  }
+
+
+  const removePlaceButton =
+    event.target.closest('[data-remove-place]');
+
+  if (removePlaceButton) {
+    removePlace(removePlaceButton.dataset.removePlace);
+    return;
+  }
+
+
+  const removeItemButton =
+    event.target.closest('[data-remove-item]');
+
+  if (removeItemButton) {
+    toggleSave(removeItemButton.dataset.removeItem);
+    return;
+  }
+
+
+  if (event.target.closest('[data-action="show-all"]')) {
+    setFilter('all');
+    return;
+  }
+
+
+  if (event.target.closest('[data-action="close-detail"]')) {
+    closeDetail();
+    return;
+  }
+
+
+  if (event.target === $('detailPanel')) {
+    closeDetail();
+  }
+
+});
+
+
+/* =========================
+   TASTIERA
+========================= */
+
+document.addEventListener('keydown', event => {
+
+  const point = event.target.closest &&
+    event.target.closest('.map-point');
+
+  if (
+    point &&
+    (event.key === 'Enter' || event.key === ' ')
+  ) {
+    event.preventDefault();
+    selectPlace(point.dataset.place);
+  }
+
+  if (event.key === 'Escape') {
+    closeDetail();
+  }
+
+});
+
+
+/* =========================
+   AVVIO
+========================= */
+
+$('searchInput').addEventListener('input', renderCatalog);
+
+$('detailSave').addEventListener('click', () => {
+
+  if (currentItem) {
+    toggleSave(currentItem.id);
+  }
+
+});
+
+renderPlaceList();
+renderCatalog();
+renderProfile();
+renderMapSaved();
+
+})();
+</script>
+
+</body>
+</html>
